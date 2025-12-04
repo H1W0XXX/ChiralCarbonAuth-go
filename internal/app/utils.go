@@ -1,5 +1,5 @@
 // File: utils.go
-package main
+package app
 
 import "math"
 

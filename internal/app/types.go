@@ -1,5 +1,5 @@
 // File: types.go
-package main
+package app
 
 // Challenge holds data for a captcha challenge
 type Challenge struct {

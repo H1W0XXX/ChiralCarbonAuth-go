@@ -2,7 +2,11 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>手性碳验证码</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="手性碳分子验证码 / Chiral carbon captcha, 渲染分子图片并进行手性碳选择验证.">
+    <meta name="keywords" content="手性碳,分子验证码,化学验证码,chiral carbon captcha,chemistry captcha">
+    <meta name="robots" content="index,follow">
+    <title>手性碳验证码 | Chiral Carbon Captcha</title>
     <style>
         body {
             font-family: sans-serif;
@@ -12,20 +16,43 @@
         h1 {
             margin-bottom: 1.5rem;
         }
-        #buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
+        #layout {
+            max-width: 960px;
+            margin: 0 auto;
         }
         #container {
-            text-align: center; /* 图片区域居中 */
+            text-align: center;
+            margin: 1rem 0;
         }
         #container img {
-            max-width: 90%;
+            max-width: 100%;
             height: auto;
-            margin: 1rem auto;
             display: inline-block;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+        #loadBtn, #verifyBtn {
+            padding: 0.6rem 1.4rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        #loadBtn {
+            background: #2d8cf0;
+            color: #fff;
+        }
+        #verifyBtn {
+            background: #19be6b;
+            color: #fff;
+        }
+        #verifyBtn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .hidden {
+            display: none;
         }
         .options {
             display: flex;
@@ -58,14 +85,18 @@
     </style>
 </head>
 <body>
-<h1>手性碳验证码</h1>
-<div>
-    <button id="loadBtn">加载验证码</button>
-    <button id="verifyBtn" disabled>验证选择</button>
+<h1>手性碳验证码 | Chiral Carbon Captcha</h1>
+<div id="layout">
+    <div>
+        <button id="loadBtn">加载验证码 / Load captcha</button>
+    </div>
+    <div id="container"></div>
+    <div class="options" id="options"></div>
+    <div style="margin-top: 0.5rem;">
+        <button id="verifyBtn" class="hidden" disabled>验证选择 / Verify</button>
+    </div>
+    <div id="message"></div>
 </div>
-<div id="container"></div>
-<div class="options" id="options"></div>
-<div id="message"></div>
 
 <script>
     let currentUUID = null;
@@ -74,7 +105,9 @@
         document.getElementById('message').textContent = '';
         document.getElementById('options').innerHTML = '';
         document.getElementById('container').innerHTML = '';
-        document.getElementById('verifyBtn').disabled = true;
+        const verifyBtn = document.getElementById('verifyBtn');
+        verifyBtn.disabled = true;
+        verifyBtn.classList.remove('hidden');
 
         const res = await fetch('/api/challenge/start');
         const data = await res.json();
@@ -125,7 +158,7 @@
             opts.appendChild(rowDiv); // 添加整行
         });
 
-        document.getElementById('verifyBtn').disabled = true;
+        verifyBtn.disabled = true;
     };
 
     document.getElementById('verifyBtn').onclick = async () => {
@@ -144,7 +177,7 @@
         });
         const result = await res.json();
         const messageElem = document.getElementById('message');
-        messageElem.textContent = result.message;
+        messageElem.textContent = result.message + ' / ' + (result.success ? 'Success' : 'Failed');
         messageElem.style.color = result.success ? 'green' : 'red';
     };
 </script>

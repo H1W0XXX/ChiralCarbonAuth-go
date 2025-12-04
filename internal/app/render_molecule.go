@@ -1,5 +1,5 @@
 // File: render_molecule.go
-package main
+package app
 
 import (
 	"bufio"
@@ -139,12 +139,6 @@ func doDrawMolecule(dc *gg.Context, mol *Molecule, cfg *MoleculeRenderConfig) {
 			cfg.LabelRight[i] = 0
 			cfg.LabelTop[i] = 0
 			cfg.LabelBottom[i] = 0
-			if cfg.ShownChiral[i+1] {
-				s := "*"
-				w, _ := dc.MeasureString(s)
-				r := w/4 + cfg.FontSize/4
-				dc.DrawStringAnchored(s, x+r, y-r, 0.5, 0.5)
-			}
 		} else {
 			// 非碳元素：先测文字宽度，设置 padding
 			w, _ := dc.MeasureString(a.Element)
@@ -154,13 +148,6 @@ func doDrawMolecule(dc *gg.Context, mol *Molecule, cfg *MoleculeRenderConfig) {
 			cfg.LabelBottom[i] = cfg.FontSize / 2
 			// 元素文字居中绘制
 			dc.DrawStringAnchored(a.Element, x, y, 0.5, 0.5)
-			// 手性星号靠左
-			if cfg.ShownChiral[i+1] {
-				s := "*"
-				w2, _ := dc.MeasureString(s)
-				dc.DrawString(s, x-cfg.LabelLeft[i]-w2/2, y)
-				cfg.LabelLeft[i] += w2
-			}
 			// **可按需扩展：电荷、显式氢等，参考 Java 版**
 		}
 	}

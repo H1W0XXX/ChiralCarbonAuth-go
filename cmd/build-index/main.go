@@ -8,6 +8,8 @@ import (
 	"runtime"
 	"strings"
 	"sync"
+
+	"chiralCarbonAuth/internal/app"
 )
 
 const WorkerCount = 24 // 24 核
@@ -67,10 +69,10 @@ func buildIndexParallel(sdfPath, idxPath string) error {
 		go func() {
 			defer wg.Done()
 			for t := range taskCh {
-				mol, err := ParseMolString(t.MolStr)
+				mol, err := app.ParseMolString(t.MolStr)
 				if err == nil {
-					Hydrogenate(mol)
-					if len(GetMoleculeChiralCarbons(mol)) >= 3 {
+					app.Hydrogenate(mol)
+					if len(app.GetMoleculeChiralCarbons(mol)) >= 3 {
 						resultCh <- t.Offset
 					}
 				}
